@@ -1080,8 +1080,6 @@
                value="true"/>
       <modifier id="model.modifier.missionaryTradeBonus"
                 type="percentage" value="10"/>
-      <modifier id="model.modifier.movementBonus"
-                type="additive" value="3"/>
     </role>
 
     <role id="model.role.infantry"
@@ -3114,7 +3112,7 @@
           <scope ability-id="model.ability.plunderNatives"
                  ability-value="true"/>
         </plunder>
-        <gifts probability="100" minimum="2" maximum="3" factor="100" />
+        <gifts probability="100" minimum="1" maximum="2" factor="100" />
         <modifier id="model.modifier.defence" index="50"
                   type="percentage" value="50"/>
       </settlement>
@@ -3133,7 +3131,7 @@
           <scope ability-id="model.ability.plunderNatives"
                  ability-value="true"/>
         </plunder>
-        <gifts probability="100" minimum="3" maximum="6" factor="200" />
+        <gifts probability="100" minimum="1" maximum="3" factor="100" />
         <modifier id="model.modifier.defence" index="50"
                   type="percentage" value="100"/>
       </settlement>
@@ -3154,7 +3152,7 @@
           <scope ability-id="model.ability.plunderNatives"
                  ability-value="true"/>
         </plunder>
-        <gifts probability="100" minimum="3" maximum="6" factor="100" />
+        <gifts probability="100" minimum="1" maximum="3" factor="100" />
         <modifier id="model.modifier.defence" index="50"
                   type="percentage" value="50"/>
       </settlement>
@@ -3173,7 +3171,7 @@
           <scope ability-id="model.ability.plunderNatives"
                  ability-value="true"/>
         </plunder>
-        <gifts probability="100" minimum="4" maximum="8" factor="200" />
+        <gifts probability="100" minimum="2" maximum="4" factor="100" />
         <modifier id="model.modifier.defence" index="50"
                   type="percentage" value="100"/>
       </settlement>
@@ -3260,7 +3258,7 @@
           <scope ability-id="model.ability.plunderNatives"
                  ability-value="true"/>
         </plunder>
-        <gifts probability="100" minimum="3" maximum="6" factor="200" />
+        <gifts probability="100" minimum="1" maximum="4" factor="100" />
         <modifier id="model.modifier.defence" index="50"
                   type="percentage" value="100"/>
       </settlement>
@@ -3279,7 +3277,7 @@
           <scope ability-id="model.ability.plunderNatives"
                  ability-value="true"/>
         </plunder>
-        <gifts probability="100" minimum="4" maximum="8" factor="300" />
+        <gifts probability="100" minimum="2" maximum="6" factor="100" />
         <modifier id="model.modifier.defence" index="50"
                   type="percentage" value="200"/>
       </settlement>
@@ -3304,7 +3302,7 @@
           <scope ability-id="model.ability.plunderNatives"
                  ability-value="true"/>
         </plunder>
-        <gifts probability="100" minimum="4" maximum="8" factor="200" />
+        <gifts probability="100" minimum="1" maximum="6" factor="100" />
         <modifier id="model.modifier.defence" index="50"
                   type="percentage" value="100"/>
       </settlement>
@@ -3323,7 +3321,7 @@
           <scope ability-id="model.ability.plunderNatives"
                  ability-value="true"/>
         </plunder>
-        <gifts probability="100" minimum="5" maximum="10" factor="300" />
+        <gifts probability="100" minimum="3" maximum="6" factor="100" />
         <modifier id="model.modifier.defence" index="50"
                   type="percentage" value="200"/>
       </settlement>

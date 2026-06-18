@@ -162,15 +162,11 @@ public abstract class MapControls extends FreeColClientHolder {
      */
     public void update(GUI.ViewMode viewMode, Unit active, Tile tile) {
         updateLayoutIfNeeded();
-        
-        if (active != null) {
-            boolean iub = initializeUnitButtons();
-            if (iub) logger.fine("Unit buttons initialized.");
-        }
+
         for (UnitButton ub : this.unitButtons) {
             ub.setVisible(active != null);
         }
-        
+
         switch (viewMode) {
         case MOVE_UNITS:
             this.infoPanel.update(active);

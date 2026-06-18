@@ -204,7 +204,7 @@ public final class ColonyPanel extends PortPanel
     private JPanel upperRightPanel = null;
     private BufferedImage colonyTitleImage = null;
     
-    private boolean fullscreen = false;
+    private boolean fullscreen = true;
 
     // The action commands
 
@@ -463,25 +463,15 @@ public final class ColonyPanel extends PortPanel
         SwingUtilities.replaceUIInputMap(this.nameBox,
             JComponent.WHEN_IN_FOCUSED_WINDOW, nameIM);
 
-        if (getGUI().getMapViewDimension().height < getImageLibrary().scaleInt(850)) {
-            /*
-             * TODO: Remove all borders and show the panel covering the
-             *       entire screen (except for the menu bar.
-             */
-            fullscreen = true;
-            setBorder(BorderFactory.createEmptyBorder());
-        } else {
-            setBorder(FreeColImageBorder.innerColonyPanelBorder);
-        }
+        /*
+         * TODO: Remove all borders and show the panel covering the
+         *       entire screen (except for the menu bar.
+         */
+        setBorder(BorderFactory.createEmptyBorder());
 
         setColony(colony);
         initialize();
-        
-        if (!fullscreen) {
-            final Dimension startingSize = getFreeColClient().getGUI().getFixedImageLibrary().scale(new Dimension(1280, 700));
-            getGUI().restoreSavedSize(this, startingSize);
-        }
-        
+
         setEscapeAction(new AbstractAction() {
             @Override
             public void actionPerformed(ActionEvent ae) {
@@ -688,15 +678,13 @@ public final class ColonyPanel extends PortPanel
             }
         }
         
-        if (fullscreen) {
-            if (colonyTitleImage == null) {
-                colonyTitleImage = getImageLibrary().createColonyTitleImage(((Graphics2D) g), colony.getName(), getColony().getOwner(), false);
-            }
-            final int x = upperRightPanel.getX() + (upperRightPanel.getWidth() - colonyTitleImage.getWidth()) / 2;
-            final int y = inPortScroll.getY() - colonyTitleImage.getHeight();
-            
-            g.drawImage(colonyTitleImage, x, y, null);
+        if (colonyTitleImage == null) {
+            colonyTitleImage = getImageLibrary().createColonyTitleImage(((Graphics2D) g), colony.getName(), getColony().getOwner(), false);
         }
+        final int x = upperRightPanel.getX() + (upperRightPanel.getWidth() - colonyTitleImage.getWidth()) / 2;
+        final int y = inPortScroll.getY() - colonyTitleImage.getHeight();
+        
+        g.drawImage(colonyTitleImage, x, y, null);
     }
     
     private void paintOutsideColonyBackground(Graphics2D g2d, BuildingType buildingType) {
@@ -721,45 +709,11 @@ public final class ColonyPanel extends PortPanel
      */
     @Override
     public Border getFrameBorder() {
-        if (fullscreen) {
-            return BorderFactory.createEmptyBorder();
-        }
-        
-        final FreeColImageBorder normalBorder = FreeColImageBorder.outerColonyPanelBorder;
-        final FreeColBorder titleBorder = new FreeColBorder() {
-            @Override
-            public List<Rectangle> getOpenSpace(Component c) {
-                return normalBorder.getOpenSpace(c);
-            }
-            
-            @Override
-            public void paintBorder(Component c, Graphics g, int x, int y, int width, int height) {
-                if (colonyTitleImage == null) {
-                    colonyTitleImage = getImageLibrary().createColonyTitleImage(((Graphics2D) g), colony.getName(), getColony().getOwner(), true);
-                }
-                final int borderOverlapY = getImageLibrary().scaleInt(6);
-                final int imageY = normalBorder.getTopLeftCornerInsetY() - colonyTitleImage.getHeight() + borderOverlapY;
-                final int paddingX = getImageLibrary().scaleInt(23);
-                g.drawImage(colonyTitleImage, paddingX, imageY, null);
-                normalBorder.paintBorder(c, g, x, y, width, height);
-            }
-
-            @Override
-            public Insets getBorderInsets(Component c) {
-                return normalBorder.getBorderInsets(c);
-            }
-
-            @Override
-            public boolean isBorderOpaque() {
-                return normalBorder.isBorderOpaque();
-            }
-            
-        };
-        return titleBorder;
+        return BorderFactory.createEmptyBorder();
     }
     
     public boolean isFullscreen() {
-        return fullscreen;
+        return true;
     }
 
     

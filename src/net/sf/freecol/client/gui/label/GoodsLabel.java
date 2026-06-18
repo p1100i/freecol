@@ -96,9 +96,9 @@ public final class GoodsLabel extends AbstractGoodsLabel
         if (player == null
             || !type.isStorable()
             || player.canTrade(type)
-            || (location instanceof Colony
-                && spec.getBoolean(GameOptions.CUSTOM_IGNORE_BOYCOTT)
-                && ((Colony)location).hasAbility(Ability.EXPORT))) {
+            || location instanceof Colony) {
+                // && spec.getBoolean(GameOptions.CUSTOM_IGNORE_BOYCOTT)
+                // && ((Colony)location).hasAbility(Ability.EXPORT))) {
             Utility.localizeToolTip(this, goods.getLabel(true));
         } else {
             Utility.localizeToolTip(this, goods.getLabel(false));

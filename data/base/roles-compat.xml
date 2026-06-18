@@ -158,8 +158,6 @@
                value="true"/>
       <modifier id="model.modifier.missionaryTradeBonus"
                 type="percentage" value="10"/>
-      <modifier id="model.modifier.movementBonus"
-                type="additive" value="3"/>
     </role>
 
     <role id="model.role.infantry"
